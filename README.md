@@ -84,7 +84,9 @@ docker run --rm --name campusticket-tunnel cloudflare/cloudflared:2026.12.0 \
   tunnel --no-autoupdate --protocol http2 --url http://host.docker.internal:8080
 ```
 
-**Nyilvános demó URL:** a futó Quick Tunnel címe kerül ide. A cím a tunnel futása alatt él. A bemutató után a tunnelt `Ctrl+C`-vel leállíthatod.
+**Nyilvános demó:** [CampusTicket megnyitása](https://sale-reply-footwear-pure.trycloudflare.com/). A cím ideiglenes, és a Docker Desktop, a Swarm és a Quick Tunnel futása alatt érhető el. A tunnel újraindítása új címet ad.
+
+A háttérben futó tunnelt a bemutató után a `docker stop campusticket-tunnel` paranccsal állíthatod le. Előtérben futtatva használd a `Ctrl+C` billentyűkombinációt.
 
 Az első futtatás eredményei és képernyőképe a [projektdokumentációban](output/pdf/CampusTicket-dokumentacio.pdf) szerepelnek.
 
