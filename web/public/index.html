@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusTicket – Egyetemi hibajegyek</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/">CampusTicket</a>
+      <span class="instance">
+        <span class="instance-dot" id="instance-dot" aria-hidden="true"></span>
+        API-példány <code id="instance">—</code>
+      </span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <h1>Egyetemi hibajegyek</h1>
+    <div class="layout">
+      <section class="create-panel" aria-labelledby="create-title">
+        <h2 id="create-title">Új hibajegy</h2>
+        <form id="ticket-form">
+          <label for="title">Mi a probléma?</label>
+          <input id="title" name="title" maxlength="120" required>
+          <label for="location">Hol történt?</label>
+          <input id="location" name="location" maxlength="60" required>
+          <p class="hint">A bemutatóhoz használj próbaadatokat.</p>
+          <button type="submit" class="primary">Hibajegy beküldése</button>
+        </form>
+        <p id="form-message" role="status" hidden></p>
+      </section>
+
+      <section aria-labelledby="list-title">
+        <div class="list-header">
+          <div>
+            <h2 id="list-title">Hibajegyek</h2>
+            <p id="summary" class="hint">A legutóbbi 100 hibajegy</p>
+          </div>
+          <button type="button" id="refresh">Frissítés</button>
+        </div>
+        <p id="list-message" class="list-message" role="status">Hibajegyek betöltése…</p>
+        <ul id="tickets" class="tickets" aria-label="Hibajegyek listája"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+name: campusticket
+
+services:
+  web:
+    build: ./web
+    image: ${IMAGE_PREFIX:-campusticket}-web:${IMAGE_TAG:-1.0.0}
+    ports:
+      - "127.0.0.1:8080:80"
+    networks: [edge]
+
+  api:
+    build: ./api
+    image: ${IMAGE_PREFIX:-campusticket}-api:${IMAGE_TAG:-1.0.0}
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    networks: [edge, data]
+
+  db:
+    image: postgres:16.16-alpine
+    environment:
+      POSTGRES_DB: campus
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    configs:
+      - source: db_init
+        target: /docker-entrypoint-initdb.d/01-init.sql
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "campus", "-d", "campus"]
+      interval: 5s
+      timeout: 3s
+      start_period: 15s
+      retries: 5
+
+networks:
+  edge:
+  data:
+    internal: true
+
+volumes:
+  pgdata:
+
+secrets:
+  db_password:
+    file: ./.secrets/db_password
+
+configs:
+  db_init:
+    file: ./db/init.sql
